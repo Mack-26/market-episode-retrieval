@@ -1,0 +1,15 @@
+TS-RAG-repo/
+logs/
+*.out
+__pycache__/
+.venv/
+*.pth
+*.safetensors
+*.pkl
+.DS_Store
+
+# demo data holds episode data; rebuild with demo/rebuild_data.sh
+demo/data/
+episode_retrieval/data/raw/
+episode_retrieval/data/processed/
+*.env

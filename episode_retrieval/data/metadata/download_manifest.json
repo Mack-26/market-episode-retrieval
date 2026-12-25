@@ -1,0 +1,597 @@
+{
+  "entries": {
+    "AAPL": {
+      "rows": 434285,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-07 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 24957651,
+      "sha256": "2dc74d17ddd1a8ee26d25f6960eb7de086988534822a39df8e237a043b9f7869",
+      "ticker": "AAPL",
+      "status": "existing",
+      "file": "data/raw/hfdatalibrary/clean_1min/AAPL_clean_1min.csv",
+      "origin": "Browser export hfdatalibrary_clean_1min_1tickers_2026-10-09.zip (AAPL_clean_1min.csv), clean version, 1min",
+      "obtained_date": "2026-10-09",
+      "format": "csv",
+      "resolution": "1min",
+      "version": "clean"
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/MSFT_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/MSFT?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:05+00:00",
+      "provider_last_modified": "2026-10-09T13:05:33.745Z",
+      "provider_size_bytes": 8386483,
+      "rows": 434155,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8386483,
+      "sha256": "e9f0914407e5554affff3d3557dbbf071b9cf93e61fcf13e8e6ffa645446e0be"
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/NVDA_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/NVDA?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:07+00:00",
+      "provider_last_modified": "2026-10-09T13:08:15.625Z",
+      "provider_size_bytes": 9504299,
+      "rows": 434527,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 9504299,
+      "sha256": "c6962419fe85d416229409e01bd17cdabb8d9db3ffbe4ed6be341ec658f51ade"
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/AMZN_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/AMZN?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:08+00:00",
+      "provider_last_modified": "2026-10-09T12:35:02.540Z",
+      "provider_size_bytes": 8577524,
+      "rows": 434106,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:54:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8577524,
+      "sha256": "102dea08ba06869e0686293f2981ea1b655716851c71c772daff5de4e698b922"
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/GOOGL_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/GOOGL?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:10+00:00",
+      "provider_last_modified": "2026-10-09T12:52:54.553Z",
+      "provider_size_bytes": 8829778,
+      "rows": 432952,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:32:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8829778,
+      "sha256": "b9f16fb94d41b9cf5b81c6aa70298a457f4432d7bacd4003f2983755e7e6ba4c"
+    },
+    "META": {
+      "ticker": "META",
+      "status": "failed",
+      "reason": "HTTP 404: ticker/version not available on the source; only legacy symbol FB is listed (not substituted)",
+      "attempted_utc": "2026-10-09T17:15:30+00:00"
+    },
+    "TSLA": {
+      "ticker": "TSLA",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/TSLA_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/TSLA?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:12+00:00",
+      "provider_last_modified": "2026-10-09T13:21:35.097Z",
+      "provider_size_bytes": 9087875,
+      "rows": 434610,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:54:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 9087875,
+      "sha256": "f46df27d847c11e6e9636adb8f929e49c97f9869ae0fb46d75953d52124c333d"
+    },
+    "AMD": {
+      "ticker": "AMD",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/AMD_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/AMD?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:15+00:00",
+      "provider_last_modified": "2026-10-09T12:35:08.207Z",
+      "provider_size_bytes": 8392478,
+      "rows": 434324,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:55:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8392478,
+      "sha256": "c31ee29f00b2d541f830654b34d82dfd593416e488dcdf52ea966c281907aa11"
+    },
+    "AVGO": {
+      "ticker": "AVGO",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/AVGO_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/AVGO?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:16+00:00",
+      "provider_last_modified": "2026-10-09T12:36:41.255Z",
+      "provider_size_bytes": 9872567,
+      "rows": 421056,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:55:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 9872567,
+      "sha256": "c571f4264853ae51ab2c18952085ebf35c23ddc13c2e31c7c89ef63c619923a4"
+    },
+    "NFLX": {
+      "ticker": "NFLX",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/NFLX_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/NFLX?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:18+00:00",
+      "provider_last_modified": "2026-10-09T13:07:18.329Z",
+      "provider_size_bytes": 9586627,
+      "rows": 420491,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 9586627,
+      "sha256": "63f62e6df62c120e8e78b3327ce825d203651128650d4b57694e3a365570d9f8"
+    },
+    "JPM": {
+      "ticker": "JPM",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/JPM_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/JPM?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:20+00:00",
+      "provider_last_modified": "2026-10-09T13:01:32.955Z",
+      "provider_size_bytes": 7854505,
+      "rows": 424639,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7854505,
+      "sha256": "374945d4e1da456dc7181a181c2074739910356d476ccdfd4da90558885b71d6"
+    },
+    "BAC": {
+      "ticker": "BAC",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/BAC_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/BAC?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:22+00:00",
+      "provider_last_modified": "2026-10-09T12:36:29.781Z",
+      "provider_size_bytes": 7022966,
+      "rows": 431301,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:57:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7022966,
+      "sha256": "e0c2401a263796907d4fbd4476904a35da83ee8c1324a05d0e7c3affefe7e78d"
+    },
+    "XOM": {
+      "ticker": "XOM",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/XOM_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/XOM?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:23+00:00",
+      "provider_last_modified": "2026-10-09T13:27:50.585Z",
+      "provider_size_bytes": 7361814,
+      "rows": 430530,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7361814,
+      "sha256": "b7426d2633561658c98cf5581cd33e89acc512c6bad501d91cb063ea0f5b3a5a"
+    },
+    "WMT": {
+      "ticker": "WMT",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/WMT_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/WMT?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:25+00:00",
+      "provider_last_modified": "2026-10-09T13:25:10.070Z",
+      "provider_size_bytes": 7521252,
+      "rows": 426821,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7521252,
+      "sha256": "179b93ab1a5bdf12f2dab6a41771d069c9ae9c26f771fc77977beb60d10db56b"
+    },
+    "COST": {
+      "ticker": "COST",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/COST_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/COST?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:26+00:00",
+      "provider_last_modified": "2026-10-09T12:41:11.476Z",
+      "provider_size_bytes": 8243924,
+      "rows": 396777,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:31:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8243924,
+      "sha256": "d71454f4ea7fe2de1e47c3a93647ff38522ddbf8ce6ecc123892ef84568eb356"
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/ORCL_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/ORCL?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:28+00:00",
+      "provider_last_modified": "2026-10-09T13:09:13.555Z",
+      "provider_size_bytes": 7787887,
+      "rows": 424702,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:32:00",
+      "last_ts": "2026-10-08 15:58:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7787887,
+      "sha256": "2e440e1b861d4dc149ae3e48eb87b7ae4458f0ef198a8f3327d5aa5f93d85207"
+    },
+    "INTC": {
+      "ticker": "INTC",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/INTC_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/INTC?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:30+00:00",
+      "provider_last_modified": "2026-10-09T12:56:27.876Z",
+      "provider_size_bytes": 7395510,
+      "rows": 433100,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:34:00",
+      "last_ts": "2026-10-08 15:55:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7395510,
+      "sha256": "ff1b27fc99312eee8b6569b4c4a6ed82124df537663056ee85439613c69755b7"
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/QQQ_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/QQQ?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:31+00:00",
+      "provider_last_modified": "2026-10-09T13:13:17.422Z",
+      "provider_size_bytes": 8704553,
+      "rows": 432879,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:55:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8704553,
+      "sha256": "d19a3ed0aa18fe49463e49b53d0d9bc6b7035a6622353c320333b8f72632d61a"
+    },
+    "SPY": {
+      "ticker": "SPY",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/SPY_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/SPY?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:33+00:00",
+      "provider_last_modified": "2026-10-09T13:20:07.468Z",
+      "provider_size_bytes": 8665387,
+      "rows": 436151,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:32:00",
+      "last_ts": "2026-10-08 15:55:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 8665387,
+      "sha256": "68083a7ec7b069f8b4a2223adb1f9316e94e470c59100066254e4fb40d9aa09f"
+    },
+    "IWM": {
+      "ticker": "IWM",
+      "status": "downloaded",
+      "file": "data/raw/hfdatalibrary/clean_1min/IWM_clean_1min.parquet",
+      "format": "parquet",
+      "endpoint": "/bars/IWM?version=clean",
+      "resolution": "1min",
+      "version": "clean",
+      "download_utc": "2026-10-09T16:27:35+00:00",
+      "provider_last_modified": "2026-10-09T12:59:36.624Z",
+      "provider_size_bytes": 7620455,
+      "rows": 430015,
+      "columns": [
+        "datetime",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "source"
+      ],
+      "first_ts": "2022-03-07 09:30:00",
+      "last_ts": "2026-10-08 15:59:00",
+      "source_values": [
+        "iex"
+      ],
+      "size_bytes": 7620455,
+      "sha256": "f28d7e76800468a55ba074c8b3eb6d5733b11e107d6ff2e3cf4f8065811481bb"
+    }
+  },
+  "source": "hfdatalibrary",
+  "source_url": "https://hfdatalibrary.com",
+  "api_base": "https://api.hfdatalibrary.com/v1",
+  "citation_doi": "10.5281/zenodo.19501604",
+  "license": "CC BY 4.0 (attribution required); IEX Historical Data Terms of Use apply",
+  "version": "clean",
+  "resolution": "1min",
+  "timestamp_convention": "naive America/New_York wall clock, bar-start label",
+  "limitations": [
+    "Single venue: bars are built from IEX Exchange HIST (TOPS trade reports) only. Volume is observed IEX volume (~2-3% of consolidated US volume), not consolidated-tape volume, and OHLC can differ from the consolidated tape.",
+    "Regular hours only (09:30-16:00 ET); early-close days end at 13:00 ET.",
+    "Provider 'clean' version drops zero-volume minutes, OHLC violations, duplicates, |log return|>25% bars and Brownlees-Gallo (3xMAD) outliers, so missing minutes usually mean no IEX trade (or a provider-filtered bar), not a feed outage.",
+    "Prices and volumes are split-adjusted only (no dividend adjustment) as of the 2026-10-06 provider basis change.",
+    "IEX trade-break (bust) messages are not applied; busted trades may remain in bars.",
+    "Provider known issue: the 2024-12-23 session is truncated at 10:22 ET (incomplete IEX HIST record).",
+    "Ticker universe is not point-in-time (survivorship); META is not listed (legacy FB symbol only)."
+  ],
+  "existing_file_verification": [
+    {
+      "ticker": "AAPL",
+      "compared_through": "2026-10-07 15:59:00",
+      "rows_csv": 434285,
+      "rows_api": 434285,
+      "only_in_csv": 0,
+      "only_in_api": 0,
+      "value_mismatches": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Volume": 0
+      },
+      "api_file": "data/raw/_verification/AAPL_clean_1min_api.parquet"
+    }
+  ],
+  "n_requested": 20,
+  "n_available": 19,
+  "updated_utc": "2026-10-09T17:15:31+00:00"
+}

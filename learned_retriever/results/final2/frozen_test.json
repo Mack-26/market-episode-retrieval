@@ -1,0 +1,114 @@
+{
+ "frozen_at": "2026-12-18T01:42:49",
+ "rule": "configs chosen on val only; test is scored once; nothing is re-tuned after test is seen",
+ "primary_metrics": {
+  "1 coverage": "cov80 of the top-10 retrieved futures vs target 0.663 (K=10, linear-interpolated quantiles)",
+  "2 skill, volatile queries weighted fully": "1 - sum ES / sum ES(Random) over test queries (ratio of means)",
+  "3 size IC": "Spearman of log mean RMS of the top-10 futures vs the query log future RMS"
+ },
+ "secondary_metrics": [
+  "per-query ES skill and the paired head-to-head (date-clustered CI)",
+  "nDCG@10 original / scale-free",
+  "shape ES skill",
+  "direction IC / hit",
+  "TS-RAG plug-in wql/mse/cov"
+ ],
+ "lambdamart": [
+  {
+   "features": "aware",
+   "labels": "original",
+   "gcol": "grade",
+   "params": {
+    "num_leaves": 15,
+    "min_data_in_leaf": 100
+   },
+   "best_iter": 183,
+   "val_run": "runs/rr/lmart/rr_lmart_aware_original_s0"
+  },
+  {
+   "features": "aware",
+   "labels": "scalefree",
+   "gcol": "grade_sf",
+   "params": {
+    "num_leaves": 63,
+    "min_data_in_leaf": 500
+   },
+   "best_iter": 42,
+   "val_run": "runs/rr/lmart/rr_lmart_aware_scalefree_s0"
+  },
+  {
+   "features": "blind",
+   "labels": "original",
+   "gcol": "grade",
+   "params": {
+    "num_leaves": 63,
+    "min_data_in_leaf": 100
+   },
+   "best_iter": 76,
+   "val_run": "runs/rr/lmart/rr_lmart_blind_original_s0"
+  },
+  {
+   "features": "blind",
+   "labels": "scalefree",
+   "gcol": "grade_sf",
+   "params": {
+    "num_leaves": 63,
+    "min_data_in_leaf": 100
+   },
+   "best_iter": 824,
+   "val_run": "runs/rr/lmart/rr_lmart_blind_scalefree_s0"
+  },
+  {
+   "features": "stage1",
+   "labels": "original",
+   "gcol": "grade",
+   "params": {
+    "num_leaves": 63,
+    "min_data_in_leaf": 500
+   },
+   "best_iter": 41,
+   "val_run": "runs/rr/lmart/rr_lmart_stage1_original_s0"
+  },
+  {
+   "features": "stage1",
+   "labels": "scalefree",
+   "gcol": "grade_sf",
+   "params": {
+    "num_leaves": 63,
+    "min_data_in_leaf": 100
+   },
+   "best_iter": 6,
+   "val_run": "runs/rr/lmart/rr_lmart_stage1_scalefree_s0"
+  }
+ ],
+ "crossencoder_runs": [
+  "runs/rr/xenc/rr_xenc_original_s0",
+  "runs/rr/xenc/rr_xenc_original_s1",
+  "runs/rr/xenc/rr_xenc_original_s2",
+  "runs/rr/xenc/rr_xenc_scalefree_s0",
+  "runs/rr/xenc/rr_xenc_scalefree_s1",
+  "runs/rr/xenc/rr_xenc_scalefree_s2"
+ ],
+ "bi_encoder": "runs/final/r4_symctx_orglv_original_s0",
+ "facets_extras_test": {
+  "LambdaMART aware": "runs/rr/final_test/rr_lmart_aware_original_s0/scores.parquet",
+  "LambdaMART blind": "runs/rr/final_test/rr_lmart_blind_original_s0/scores.parquet",
+  "Cross-encoder": "runs/rr/final_test/rr_xenc_original_s0/scores.parquet"
+ },
+ "tsrag_plugin": "same variants as val (tsrag, random, volmatch, hybrid, oracle_size), SPLIT=test",
+ "sha256": {
+  "rr_lambdamart.py": "5f83848a9235687bac3a89f768f0a93c5b5dbe704fe2d7476125a4ee522d565e",
+  "rr_crossenc.py": "13b1ff0a5b7853e0033bc5784b573a601f5fd59b413e9e6e8e9aba7e9cca1b73",
+  "rr_features.py": "21acd999d86bb02354db09174122293b1533a6b5ae37fa2162ee31db9fdd2cdd",
+  "facets.py": "6dbf20f28a54be94f35906537c1db50ec328afbd3a4fea2f47656a9f2f12d5f5",
+  "retrieval_metrics.py": "245342830403e40b5130ac9910707de328fad9d774ee2d4c91e0e6ad4e05387b",
+  "/home/aromanan/TS-RAG-repo/tsrag_plugin.py": "cd5bcbdd24768569eefacefa2e6198bd7b279a3c8451c66fc014d7b4b59e02b2",
+  "runs/rr/features/rr_features_official.parquet": "9a919be5c767ca94e6abbd2ea451058efd18448691132be0f0f2ae7e17ba1d43",
+  "runs/rr/xenc/rr_xenc_original_s0/model.pt": "a4c536aac95bb3e60cd46186a6b739726572a66280101b9e43aed2e9353bcd94",
+  "runs/rr/xenc/rr_xenc_original_s1/model.pt": "969669fde42ec94f40df1bddf99c320edbc00f59cd934db037fc8b088c1ce64a",
+  "runs/rr/xenc/rr_xenc_original_s2/model.pt": "875c87421146c474cf0f43f7f254ddb05176ddf1a10a989adce9ff9cee5b1cfd",
+  "runs/rr/xenc/rr_xenc_scalefree_s0/model.pt": "edfdab75d94354441e67b5c79f8f8799cf6cde7d54288cbbda52d8fb1b172979",
+  "runs/rr/xenc/rr_xenc_scalefree_s1/model.pt": "f2bceaddf13f05b8001380dee994671b5146994c28379fffc16ed56ae9db1261",
+  "runs/rr/xenc/rr_xenc_scalefree_s2/model.pt": "458c5e25080930c61d56963cd0a9accb73473e731bd31e0be2c7cb0087f8d3ef"
+ }
+}

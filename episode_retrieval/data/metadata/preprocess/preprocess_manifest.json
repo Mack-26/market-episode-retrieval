@@ -1,0 +1,33 @@
+{
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "TSLA",
+    "AMD",
+    "AVGO",
+    "NFLX",
+    "JPM",
+    "BAC",
+    "XOM",
+    "WMT",
+    "COST",
+    "ORCL",
+    "INTC",
+    "QQQ",
+    "SPY",
+    "IWM"
+  ],
+  "interval_minutes": 5,
+  "min_minutes_per_bin": 1,
+  "bin_convention": "bin k covers [open+5k, open+5k+5) ET; labelled by start; OHLC = first open, max high, min low, last close of observed minutes; volume = sum of observed IEX volume",
+  "incomplete_bin_policy": "bins with 0 observed minutes are absent (missing); bins with < min_minutes_per_bin observed minutes are kept with quality_ok=False",
+  "timezone": "America/New_York",
+  "calendar": "XNYS",
+  "date_range": {
+    "start": "2022-03-07",
+    "end": "2026-10-07"
+  }
+}

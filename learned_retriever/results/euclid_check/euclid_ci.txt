@@ -1,0 +1,52 @@
+
+== original val  pick=r4_symctx_orglv [original]
+  Random                       plain 0.1761 (Q4 0.1002)   herd50 0.1761
+  BM25                         plain 0.2193 (Q4 0.0637)   herd50 0.2563
+  Euclidean (ret)              plain 0.2703 (Q4 0.1083)   herd50 0.3098
+  Euclidean (all)              plain 0.2324 (Q4 0.0793)   herd50 0.2730
+  Cosine (all)                 plain 0.2314 (Q4 0.0534)   herd50 0.2660
+  Cosine (ret)                 plain 0.1790 (Q4 0.1120)   herd50 0.2229
+  Recency                      plain 0.1920 (Q4 0.1032)   herd50 0.2317
+  r4_symctx_orglv [original]   plain 0.2437 (Q4 0.0745)   herd50 0.2810
+  pick plain  - Euclid(ret) plain : -0.0265 [-0.0353, -0.0178]  Q4 -0.0338 [-0.0491, -0.0185]
+  pick herd50 - Euclid(ret) plain : +0.0107 [+0.0031, +0.0184]  Q4 -0.0115 [-0.0252, +0.0022]
+  pick herd50 - Euclid(ret) herd50: -0.0288 [-0.0346, -0.0230]  Q4 -0.0421 [-0.0552, -0.0290]
+
+== original test  pick=r4_symctx_orglv [original]
+  Random                       plain 0.1724 (Q4 0.0959)   herd50 0.1724
+  BM25                         plain 0.2177 (Q4 0.0684)   herd50 0.2482
+  Euclidean (ret)              plain 0.2650 (Q4 0.1020)   herd50 0.3029
+  Euclidean (all)              plain 0.2202 (Q4 0.0759)   herd50 0.2641
+  Cosine (all)                 plain 0.2198 (Q4 0.0463)   herd50 0.2573
+  Cosine (ret)                 plain 0.1721 (Q4 0.0978)   herd50 0.2179
+  Recency                      plain 0.1776 (Q4 0.0885)   herd50 0.2186
+  r4_symctx_orglv [original]   plain 0.2357 (Q4 0.0672)   herd50 0.2713
+  pick plain  - Euclid(ret) plain : -0.0293 [-0.0376, -0.0211]  Q4 -0.0349 [-0.0481, -0.0217]
+  pick herd50 - Euclid(ret) plain : +0.0063 [-0.0007, +0.0133]  Q4 -0.0127 [-0.0249, -0.0005]
+  pick herd50 - Euclid(ret) herd50: -0.0316 [-0.0375, -0.0257]  Q4 -0.0313 [-0.0436, -0.0190]
+
+== scalefree val  pick=r4_symctx_orglv [original]
+  Random                       plain 0.1536 (Q4 0.1495)   herd50 0.1536
+  BM25                         plain 0.1575 (Q4 0.1475)   herd50 0.1553
+  Euclidean (ret)              plain 0.1536 (Q4 0.1485)   herd50 0.1578
+  Euclidean (all)              plain 0.1586 (Q4 0.1529)   herd50 0.1581
+  Cosine (all)                 plain 0.1542 (Q4 0.1403)   herd50 0.1592
+  Cosine (ret)                 plain 0.1576 (Q4 0.1441)   herd50 0.1620
+  Recency                      plain 0.1529 (Q4 0.1451)   herd50 0.1614
+  r4_symctx_orglv [original]   plain 0.1553 (Q4 0.1516)   herd50 0.1534
+  pick plain  - Euclid(ret) plain : +0.0017 [-0.0050, +0.0083]  Q4 +0.0031 [-0.0118, +0.0180]
+  pick herd50 - Euclid(ret) plain : -0.0002 [-0.0061, +0.0057]  Q4 +0.0008 [-0.0114, +0.0130]
+  pick herd50 - Euclid(ret) herd50: -0.0044 [-0.0092, +0.0003]  Q4 -0.0048 [-0.0151, +0.0054]
+
+== scalefree test  pick=r4_symctx_orglv [original]
+  Random                       plain 0.1527 (Q4 0.1512)   herd50 0.1527
+  BM25                         plain 0.1609 (Q4 0.1644)   herd50 0.1555
+  Euclidean (ret)              plain 0.1500 (Q4 0.1540)   herd50 0.1544
+  Euclidean (all)              plain 0.1531 (Q4 0.1468)   herd50 0.1568
+  Cosine (all)                 plain 0.1527 (Q4 0.1585)   herd50 0.1572
+  Cosine (ret)                 plain 0.1581 (Q4 0.1590)   herd50 0.1592
+  Recency                      plain 0.1535 (Q4 0.1422)   herd50 0.1578
+  r4_symctx_orglv [original]   plain 0.1546 (Q4 0.1513)   herd50 0.1524
+  pick plain  - Euclid(ret) plain : +0.0046 [-0.0025, +0.0116]  Q4 -0.0026 [-0.0172, +0.0119]
+  pick herd50 - Euclid(ret) plain : +0.0024 [-0.0036, +0.0085]  Q4 -0.0026 [-0.0152, +0.0101]
+  pick herd50 - Euclid(ret) herd50: -0.0019 [-0.0065, +0.0026]  Q4 -0.0021 [-0.0116, +0.0074]

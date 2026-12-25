@@ -1,0 +1,65 @@
+# settings for downloading and cleaning the stock data
+# relative paths are relative to the data_processing folder
+
+paths:
+  raw_dir: data/raw/hfdatalibrary/clean_1min
+  verification_dir: data/raw/_verification
+  processed_dir: data/processed
+  metadata_dir: data/metadata
+  reports_dir: reports
+
+source:
+  name: hfdatalibrary
+  citation_doi: 10.5281/zenodo.19501604
+  api_base: https://api.hfdatalibrary.com/v1
+  version: clean
+  timeframe: 1min
+
+  # the key is read from this env var first, then from the file (keep it out of the repo)
+  api_key_env: HFDATALIBRARY_API_KEY
+  api_key_file: ~/.config/hfdatalibrary/api_key
+
+  # their limit is 100 downloads a minute
+  min_request_interval_sec: 0.75
+  max_retries: 5
+  backoff_base_sec: 2.0
+  timeout_sec: 120
+
+tickers: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AMD, AVGO, NFLX,
+          JPM, BAC, XOM, WMT, COST, ORCL, INTC, QQQ, SPY, IWM]
+
+# AAPL was exported from the website before the download script existed, so we just register it
+existing_files:
+  AAPL:
+    path: data/raw/hfdatalibrary/clean_1min/AAPL_clean_1min.csv
+    origin: "Browser export hfdatalibrary_clean_1min_1tickers_2026-10-09.zip (AAPL_clean_1min.csv), clean version, 1min"
+    obtained_date: "2026-10-09"
+
+# every ticker gets cut to the same dates (the end is the last day in the AAPL export)
+date_range:
+  start: "2022-03-07"
+  end: "2026-10-07"
+
+session:
+  calendar: XNYS
+  timezone: America/New_York
+
+bars:
+  interval_minutes: 5
+
+  # a bar counts if at least this many of its minutes were observed
+  min_minutes_per_bin: 1
+
+validation:
+  zero_volume_policy: keep
+
+  # these only flag rows, nothing gets removed
+  outlier_abs_log_return: 0.03
+  outlier_robust_z: 12.0
+  outlier_volume_robust_z: 12.0
+
+# bar sizes and window lengths we compare in segment_data.py
+# a window is a query of window_minutes followed by a future of the same length
+segmentations:
+  bar_minutes: [1, 5, 15]
+  window_minutes: [5, 15, 30, 60, 120]

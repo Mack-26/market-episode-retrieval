@@ -1,0 +1,71 @@
+{
+  "definition": "RMSE between 12-step future cumulative log-return trajectories; graded by train-only distance quantiles; score = exp(-d/T)",
+  "labels_config": {
+    "query_bars": 12,
+    "seed": 650,
+    "queries_per_split": 1000,
+    "candidates_per_query": 500,
+    "exclude_same_ticker_session": true,
+    "distance": "rmse",
+    "grade_quantiles": [
+      0.05,
+      0.15,
+      0.35
+    ],
+    "temperature": "train_median"
+  },
+  "episode_dir": "q12_h12",
+  "grade_thresholds": {
+    "grade3_max_distance": 0.001264929901885226,
+    "grade2_max_distance": 0.0018629916837598298,
+    "grade1_max_distance": 0.0029048739113640967
+  },
+  "temperature": 0.0038162815428289636,
+  "n_pairs": 1500000,
+  "n_queries": {
+    "train": 1000,
+    "val": 1000,
+    "test": 1000
+  },
+  "grade_counts_by_query_split": {
+    "train": {
+      "0": 325000,
+      "1": 100000,
+      "2": 50000,
+      "3": 25000
+    },
+    "val": {
+      "0": 291749,
+      "1": 110976,
+      "2": 61075,
+      "3": 36200
+    },
+    "test": {
+      "0": 293199,
+      "1": 109744,
+      "2": 60388,
+      "3": 36669
+    }
+  },
+  "candidate_split_counts_by_query_split": {
+    "test": {
+      "embargo": 979,
+      "test": 44143,
+      "train": 336460,
+      "val": 118418
+    },
+    "train": {
+      "embargo": 0,
+      "test": 0,
+      "train": 500000,
+      "val": 0
+    },
+    "val": {
+      "embargo": 673,
+      "test": 0,
+      "train": 428699,
+      "val": 70628
+    }
+  },
+  "availability_rule": "candidate.future_end <= query.obs_end; same ticker-session excluded"
+}

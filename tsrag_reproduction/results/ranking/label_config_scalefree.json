@@ -1,0 +1,46 @@
+{
+  "definition": "RMSE between 12-step future cumulative log-return paths after dividing each path by its own RMS (= sqrt(2 - 2 cos)); graded by train-only distance quantiles; score = exp(-d/T)",
+  "derived_from": "/home/aromanan/SI650_intraday_retrieval/data/processed/labels/q12_h12",
+  "labels_config": {
+    "query_bars": 12,
+    "seed": 650,
+    "queries_per_split": 1000,
+    "candidates_per_query": 500,
+    "exclude_same_ticker_session": true,
+    "distance": "rmse",
+    "grade_quantiles": [
+      0.05,
+      0.15,
+      0.35
+    ],
+    "temperature": "train_median"
+  },
+  "grade_thresholds": {
+    "grade3_max_distance": 0.41705737190252934,
+    "grade2_max_distance": 0.6438453691761846,
+    "grade1_max_distance": 1.0764303346662685
+  },
+  "temperature": 1.4120856574780443,
+  "n_pairs": 1500000,
+  "grade_counts_by_query_split": {
+    "train": {
+      "0": 325000,
+      "1": 100000,
+      "2": 50000,
+      "3": 25000
+    },
+    "val": {
+      "0": 325968,
+      "1": 100768,
+      "2": 49622,
+      "3": 23642
+    },
+    "test": {
+      "0": 326284,
+      "1": 100784,
+      "2": 49343,
+      "3": 23589
+    }
+  },
+  "availability_rule": "candidate.future_end <= query.obs_end; same ticker-session excluded"
+}

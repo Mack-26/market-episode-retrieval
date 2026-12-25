@@ -1,0 +1,2 @@
+electricity_zeroshot_512_pred_64_512_retrieve_64_CrossRAG
+mse:0.1128, std:0.0000 ---- mae:0.2054, std:0.0000

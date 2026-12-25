@@ -1,0 +1,2 @@
+ETTh2_zeroshot_512_pred_64_512_retrieve_64_CrossRAG
+mse:0.2460, std:0.0000 ---- mae:0.3037, std:0.0000

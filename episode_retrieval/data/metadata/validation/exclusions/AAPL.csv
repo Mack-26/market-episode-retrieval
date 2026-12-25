@@ -1,0 +1,20 @@
+raw_row,datetime,ticker,reason
+125974,2023-07-03 13:00:00,AAPL,outside_regular_hours
+125975,2023-07-03 13:02:00,AAPL,outside_regular_hours
+265992,2024-12-24 13:04:00,AAPL,outside_regular_hours
+314635,2025-07-03 13:05:00,AAPL,outside_regular_hours
+314636,2025-07-03 13:14:00,AAPL,outside_regular_hours
+314637,2025-07-03 13:17:00,AAPL,outside_regular_hours
+314638,2025-07-03 13:23:00,AAPL,outside_regular_hours
+314639,2025-07-03 13:47:00,AAPL,outside_regular_hours
+314640,2025-07-03 13:51:00,AAPL,outside_regular_hours
+314641,2025-07-03 13:57:00,AAPL,outside_regular_hours
+353362,2025-11-28 13:03:00,AAPL,outside_regular_hours
+353363,2025-11-28 13:09:00,AAPL,outside_regular_hours
+353364,2025-11-28 13:10:00,AAPL,outside_regular_hours
+353365,2025-11-28 13:32:00,AAPL,outside_regular_hours
+353366,2025-11-28 13:34:00,AAPL,outside_regular_hours
+353367,2025-11-28 13:48:00,AAPL,outside_regular_hours
+353368,2025-11-28 13:56:00,AAPL,outside_regular_hours
+353369,2025-11-28 13:58:00,AAPL,outside_regular_hours
+353370,2025-11-28 13:59:00,AAPL,outside_regular_hours

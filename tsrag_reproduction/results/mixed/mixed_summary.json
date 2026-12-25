@@ -1,0 +1,279 @@
+{
+  "definition": "Mixed-duration episode retrieval: queries may retrieve episodes of other durations.\n\nInputs: SI650 episode sets built from the same bar size for several query lengths Q (horizon = Q\nbars each), e.g. 5-min bars with Q = 3, 6, 12, 24 (15, 30, 60, 120 minutes), in\n<processed>/episodes/q{Q}_h{Q}.\n\nLabels (written to <out>/labels_mixed.parquet):\n  queries     QUERIES_PER_SPLIT per split (train/val/test), equally many per duration\n  candidates  CANDIDATES_PER_QUERY per query, equally many per duration, uniform within a\n              duration's available pool; availability as in label_config.json:\n              candidate.future_end <= query.obs_end, same ticker-session excluded; queries\n              need >= 2x the per-duration sample available in every duration (SI650 rule)\n  relevance   shape distance (as scalefree_labels.py): each future cumulative-return path is\n              resampled to N_POINTS evenly spaced fractions of its own horizon and divided by its\n              RMS, d = RMSE(z_q, z_c) = sqrt(2 - 2 cos); grades 3/2/1 from the train-train\n              quantiles (label_config grade_quantiles)\nRankers (higher = more similar), scored on the observed window only:\n  TS-RAG (price)        TS-RAG's rule (chronos-t5-base EOS embedding, L2) on the native-length\n                        observed close path exp(cumsum(ret))\n  TS-RAG (price, 12pt)  the same path resampled to 12 points first (explicitly time-free)\n  BM25                  8-bin words per feature per bar (bins fit on train episodes of all\n                        durations), k1 = 1.2, b = 0.75 (now active: documents differ in length)\n  Vol-match             -|log rms(ret_q) - log rms(ret_c)|  (per-bar RMS, so lengths compare)\n  Same-duration         diagnostic: candidates of the query's own duration first\n  Random                mean of 50 seeded permutations\nMetrics as evaluate_rankings.py (nDCG@k with gain 2^grade - 1; Recall@k of grade >= 2), plus\nthe relevance rate by (query duration, candidate duration) and the share of each ranker's\ntop 10 that has the query's own duration.\n\nRun (GPU): python mixed_pool.py <processed_dir> <out_dir> --bar 5 --q 3 6 12 24\n",
+  "bar_minutes": 5,
+  "durations_bars": [
+    3,
+    6,
+    12,
+    24
+  ],
+  "grade_thresholds": [
+    0.3577561914920807,
+    0.5914281338453292,
+    1.0574926733970642
+  ],
+  "n_episodes": {
+    "3": {
+      "test": 259856,
+      "train": 960852,
+      "val": 337099
+    },
+    "6": {
+      "test": 234066,
+      "train": 864790,
+      "val": 303745
+    },
+    "12": {
+      "test": 185063,
+      "train": 682408,
+      "val": 239942
+    },
+    "24": {
+      "test": 96722,
+      "train": 355083,
+      "val": 125117
+    }
+  },
+  "val": {
+    "overall": {
+      "BM25": {
+        "ndcg@10": 0.14119130237306377,
+        "recall@10": 0.018106391621316095,
+        "top10_same_dur": 0.26139999999999997
+      },
+      "Random": {
+        "ndcg@10": 0.15534975728131697,
+        "recall@10": 0.02005775709680326,
+        "top10_same_dur": 0.25
+      },
+      "Same-duration": {
+        "ndcg@10": 0.1617129709253066,
+        "recall@10": 0.020229327602635443,
+        "top10_same_dur": 1.0
+      },
+      "TS-RAG (price)": {
+        "ndcg@10": 0.15828223032177713,
+        "recall@10": 0.020931022847595043,
+        "top10_same_dur": 0.9085
+      },
+      "TS-RAG (price, 12pt)": {
+        "ndcg@10": 0.1570184277354355,
+        "recall@10": 0.01995790359873711,
+        "top10_same_dur": 0.327
+      },
+      "Vol-match": {
+        "ndcg@10": 0.1557733423201509,
+        "recall@10": 0.021455827006652186,
+        "top10_same_dur": 0.2615
+      }
+    },
+    "ndcg10_by_query_duration": {
+      "3": {
+        "BM25": 0.15092950268857291,
+        "Random": 0.15996086445910718,
+        "Same-duration": 0.2015963964399514,
+        "TS-RAG (price)": 0.20036085285446834,
+        "TS-RAG (price, 12pt)": 0.17383997790395164,
+        "Vol-match": 0.16271499036556103
+      },
+      "6": {
+        "BM25": 0.1305259057101696,
+        "Random": 0.1510758308768615,
+        "Same-duration": 0.15166627360342091,
+        "TS-RAG (price)": 0.14415212236562458,
+        "TS-RAG (price, 12pt)": 0.1455172513068421,
+        "Vol-match": 0.14877921439715885
+      },
+      "12": {
+        "BM25": 0.137894247780935,
+        "Random": 0.1547183803619123,
+        "Same-duration": 0.1482778853551922,
+        "TS-RAG (price)": 0.1440738915473877,
+        "TS-RAG (price, 12pt)": 0.16292362088634607,
+        "Vol-match": 0.15298786979971582
+      },
+      "24": {
+        "BM25": 0.14541555331257758,
+        "Random": 0.155643953427387,
+        "Same-duration": 0.14531132830266189,
+        "TS-RAG (price)": 0.1445420545196279,
+        "TS-RAG (price, 12pt)": 0.14579286084460222,
+        "Vol-match": 0.1586112947181678
+      }
+    },
+    "vs_random": {
+      "TS-RAG (price)": {
+        "diff": 0.002932473040460148,
+        "ci_low": -0.003388777890535182,
+        "ci_high": 0.009253723971455477
+      },
+      "TS-RAG (price, 12pt)": {
+        "diff": 0.001668670454118525,
+        "ci_low": -0.0042983277838236755,
+        "ci_high": 0.007635668692060725
+      },
+      "BM25": {
+        "diff": -0.014158454908253215,
+        "ci_low": -0.019685040029540156,
+        "ci_high": -0.008631869786966274
+      },
+      "Vol-match": {
+        "diff": 0.000423585038833887,
+        "ci_low": -0.005386188398939307,
+        "ci_high": 0.0062333584766070815
+      },
+      "Same-duration": {
+        "diff": 0.006363213643989615,
+        "ci_low": -1.153755293018064e-05,
+        "ci_high": 0.012737964840909409
+      }
+    },
+    "relevance_rate_qdur_x_cdur": {
+      "3": {
+        "3": 0.221344,
+        "6": 0.187296,
+        "12": 0.165696,
+        "24": 0.171616
+      },
+      "6": {
+        "3": 0.17728,
+        "6": 0.147904,
+        "12": 0.134176,
+        "24": 0.13504
+      },
+      "12": {
+        "3": 0.159776,
+        "6": 0.131424,
+        "12": 0.120448,
+        "24": 0.119168
+      },
+      "24": {
+        "3": 0.16816,
+        "6": 0.139328,
+        "12": 0.125536,
+        "24": 0.128384
+      }
+    }
+  },
+  "test": {
+    "overall": {
+      "BM25": {
+        "ndcg@10": 0.14153708066833792,
+        "recall@10": 0.019127024971080403,
+        "top10_same_dur": 0.2591
+      },
+      "Random": {
+        "ndcg@10": 0.15455558636306924,
+        "recall@10": 0.02015594152432146,
+        "top10_same_dur": 0.25
+      },
+      "Same-duration": {
+        "ndcg@10": 0.15551173672107144,
+        "recall@10": 0.02226644911874956,
+        "top10_same_dur": 1.0
+      },
+      "TS-RAG (price)": {
+        "ndcg@10": 0.15773006865842773,
+        "recall@10": 0.020446496582210164,
+        "top10_same_dur": 0.9166
+      },
+      "TS-RAG (price, 12pt)": {
+        "ndcg@10": 0.15653895679420096,
+        "recall@10": 0.019710460260118596,
+        "top10_same_dur": 0.3251
+      },
+      "Vol-match": {
+        "ndcg@10": 0.15820811336252877,
+        "recall@10": 0.02067764678936904,
+        "top10_same_dur": 0.2601
+      }
+    },
+    "ndcg10_by_query_duration": {
+      "3": {
+        "BM25": 0.14284824385872544,
+        "Random": 0.15314784359901124,
+        "Same-duration": 0.18444760647547365,
+        "TS-RAG (price)": 0.1796877386644483,
+        "TS-RAG (price, 12pt)": 0.158077709238797,
+        "Vol-match": 0.1567640028518607
+      },
+      "6": {
+        "BM25": 0.13732366797722717,
+        "Random": 0.15158605588845123,
+        "Same-duration": 0.15103093530011094,
+        "TS-RAG (price)": 0.15661583477387858,
+        "TS-RAG (price, 12pt)": 0.16216360218653295,
+        "Vol-match": 0.14934158007986667
+      },
+      "12": {
+        "BM25": 0.14037786518630585,
+        "Random": 0.15428132874762834,
+        "Same-duration": 0.13477692589334006,
+        "TS-RAG (price)": 0.13739718368905676,
+        "TS-RAG (price, 12pt)": 0.15169820754797286,
+        "Vol-match": 0.15954745515857588
+      },
+      "24": {
+        "BM25": 0.1455985456510933,
+        "Random": 0.15920711721718614,
+        "Same-duration": 0.1517914792153611,
+        "TS-RAG (price)": 0.15721951750632734,
+        "TS-RAG (price, 12pt)": 0.15421630820350113,
+        "Vol-match": 0.16717941535981182
+      }
+    },
+    "vs_random": {
+      "TS-RAG (price)": {
+        "diff": 0.0031744822953584995,
+        "ci_low": -0.002829092249516402,
+        "ci_high": 0.0091780568402334
+      },
+      "TS-RAG (price, 12pt)": {
+        "diff": 0.0019833704311317374,
+        "ci_low": -0.004060154608691857,
+        "ci_high": 0.008026895470955331
+      },
+      "BM25": {
+        "diff": -0.013018505694731317,
+        "ci_low": -0.018516785944793585,
+        "ci_high": -0.007520225444669052
+      },
+      "Vol-match": {
+        "diff": 0.0036525269994595296,
+        "ci_low": -0.0022089334851983448,
+        "ci_high": 0.009513987484117404
+      },
+      "Same-duration": {
+        "diff": 0.0009561503580021895,
+        "ci_low": -0.005091749378293144,
+        "ci_high": 0.007004050094297523
+      }
+    },
+    "relevance_rate_qdur_x_cdur": {
+      "3": {
+        "3": 0.211712,
+        "6": 0.1776,
+        "12": 0.159072,
+        "24": 0.160736
+      },
+      "6": {
+        "3": 0.199968,
+        "6": 0.17104,
+        "12": 0.153344,
+        "24": 0.150528
+      },
+      "12": {
+        "3": 0.163936,
+        "6": 0.139872,
+        "12": 0.126464,
+        "24": 0.123168
+      },
+      "24": {
+        "3": 0.161344,
+        "6": 0.136768,
+        "12": 0.12416,
+        "24": 0.124064
+      }
+    }
+  }
+}

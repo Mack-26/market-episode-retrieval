@@ -1,0 +1,178 @@
+{
+  "query_bars": 4,
+  "horizon_bars": 4,
+  "stride_bars": 1,
+  "interval_minutes": 15,
+  "n_windows_theoretical_full_calendar": 413820,
+  "n_windows_all_bins_observed": 413391,
+  "n_episodes_after_quality_policy": 413391,
+  "n_episodes_by_split": {
+    "train": 254544,
+    "val": 89195,
+    "test": 68930,
+    "embargo": 722
+  },
+  "episodes_by_ticker_split": {
+    "AAPL": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4694
+    },
+    "AMD": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "AMZN": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13398,
+      "val": 4695
+    },
+    "AVGO": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "BAC": {
+      "embargo": 38,
+      "test": 3610,
+      "train": 13383,
+      "val": 4695
+    },
+    "COST": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13391,
+      "val": 4687
+    },
+    "GOOGL": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13391,
+      "val": 4695
+    },
+    "INTC": {
+      "embargo": 38,
+      "test": 3628,
+      "train": 13399,
+      "val": 4695
+    },
+    "IWM": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "JPM": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "MSFT": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4694
+    },
+    "NFLX": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13397,
+      "val": 4695
+    },
+    "NVDA": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "ORCL": {
+      "embargo": 38,
+      "test": 3628,
+      "train": 13399,
+      "val": 4695
+    },
+    "QQQ": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "SPY": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13398,
+      "val": 4695
+    },
+    "TSLA": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "WMT": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13399,
+      "val": 4695
+    },
+    "XOM": {
+      "embargo": 38,
+      "test": 3629,
+      "train": 13398,
+      "val": 4695
+    }
+  },
+  "split_separation_check": {
+    "train_before_val": {
+      "max_future_end": "2024-12-31 16:00:00-05:00",
+      "min_obs_start": "2025-01-03 09:30:00-05:00",
+      "ok": true
+    },
+    "val_before_test": {
+      "max_future_end": "2025-12-31 16:00:00-05:00",
+      "min_obs_start": "2026-01-05 09:30:00-05:00",
+      "ok": true
+    },
+    "train_before_test": {
+      "max_future_end": "2024-12-31 16:00:00-05:00",
+      "min_obs_start": "2026-01-05 09:30:00-05:00",
+      "ok": true
+    }
+  },
+  "feature_channels": [
+    "ret",
+    "log_range",
+    "log_volume",
+    "rvol",
+    "clv"
+  ],
+  "target_columns": [
+    "fut_cum_ret_h01",
+    "fut_cum_ret_h02",
+    "fut_cum_ret_h03",
+    "fut_cum_ret_h04"
+  ],
+  "target_definition": "log(C_{e+h}/C_e), e = last observed bar, h = 1..H",
+  "splits": {
+    "train": {
+      "start": "2022-03-07",
+      "end": "2024-12-31"
+    },
+    "val": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    },
+    "test": {
+      "start": "2026-01-01",
+      "end": "2026-10-07"
+    },
+    "embargo_sessions": 1
+  },
+  "min_minutes_per_bin": 1
+}

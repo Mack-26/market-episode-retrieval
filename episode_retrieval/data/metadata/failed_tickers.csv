@@ -1,0 +1,2 @@
+ticker,reason,attempted_utc
+META,HTTP 404: ticker/version not available on the source; only legacy symbol FB is listed (not substituted),2026-10-09T17:15:30+00:00

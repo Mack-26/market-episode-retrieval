@@ -1,0 +1,2 @@
+exchange_rate_zeroshot_512_pred_64_512_retrieve_64_CrossRAG
+mse:0.0712, std:0.0000 ---- mae:0.1878, std:0.0000

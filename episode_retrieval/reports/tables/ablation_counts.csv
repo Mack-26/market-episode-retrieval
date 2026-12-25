@@ -1,0 +1,4 @@
+query_minutes,query_bars,horizon_minutes,n_windows_theoretical_full_calendar,n_windows_all_bins_observed,n_episodes_after_quality_policy,train,val,test,embargo_purged
+30,6,60,1329012,1254766,1254766,771979,271378,209134,2275
+60,12,60,1197684,1109454,1109454,682408,239942,185063,2041
+120,24,60,935028,833529,833529,512335,180301,139310,1583

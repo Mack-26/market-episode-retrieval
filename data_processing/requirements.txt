@@ -1,0 +1,8 @@
+# versions we ran with (Python 3.12.1 on Great Lakes)
+pandas==3.0.6
+numpy==2.5.3
+pyarrow==26.0.0
+matplotlib==3.11.2
+exchange_calendars==4.13.2
+requests>=2.32
+pyyaml>=6.0

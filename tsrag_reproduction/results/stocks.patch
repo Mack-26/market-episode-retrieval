@@ -1,0 +1,82 @@
+diff --git a/TS-RAG/data_provider/data_loader.py b/TS-RAG/data_provider/data_loader.py
+index a49dd34..3add655 100644
+--- a/TS-RAG/data_provider/data_loader.py
++++ b/TS-RAG/data_provider/data_loader.py
+@@ -6,7 +6,7 @@ import torch
+ from torch.utils.data import Dataset, DataLoader, IterableDataset
+ from sklearn.preprocessing import StandardScaler
+ from utils.timefeatures import time_features
+-from utils.tools import convert_tsf_to_dataframe
++from utils.tools import convert_tsf_to_dataframe, get_borders
+ import warnings
+ from pathlib import Path
+ from statsmodels.tsa.seasonal import STL
+@@ -34,6 +34,10 @@ def get_custom_period_channel(data_path):
+         # 1week
+         pc["period"] = 12
+         pc["channel"] = 7
++    if 'stocks' in data_path:
++        # 5-min bars, 78 per regular session, 19 tickers
++        pc["period"] = 78
++        pc["channel"] = 19
+     if 'exchange' in data_path:
+         # 1week
+         pc["period"] = 24
+@@ -974,6 +978,8 @@ class Dataset_Custom_retrieve(Dataset):
+         num_vali = len(df_raw) - num_train - num_test
+         border1s = [0, num_train - self.seq_len, len(df_raw) - num_test - self.seq_len]
+         border2s = [num_train, num_train + num_vali, len(df_raw)]
++        if 'stocks' in self.data_path:
++            border1s, border2s = get_borders('stocks', self.seq_len)
+         border1 = border1s[self.set_type]
+         border2 = border2s[self.set_type]
+         
+diff --git a/TS-RAG/retrieve.py b/TS-RAG/retrieve.py
+index 7c52514..403b14b 100644
+--- a/TS-RAG/retrieve.py
++++ b/TS-RAG/retrieve.py
+@@ -13,7 +13,7 @@ from chronos import ChronosPipeline
+ from utils.tools import get_borders
+ 
+ frequency_dict = {'ETTh1': 'hour', 'ETTh2': 'hour', 'ETTm1': 'minute', 'ETTm2': 'minute',
+-                    'electricity': 'hour', 'weather': '10minutes', 'traffic': 'hour', 'exchange_rate': 'hour', 'illness': 'hour'}
++                    'electricity': 'hour', 'weather': '10minutes', 'traffic': 'hour', 'exchange_rate': 'hour', 'illness': 'hour', 'stocks': '5minutes'}
+ subdir_name_dict = {'ETTh1': 'ETT-small', 'ETTh2': 'ETT-small', 'ETTm1': 'ETT-small', 'ETTm2': 'ETT-small', 
+                     'electricity': 'electricity', 'weather': 'weather', 'traffic': 'traffic'}
+ 
+@@ -22,7 +22,7 @@ def create_database(raw_data, timestamps, lookback_length, embedding_model, meta
+     sliced_timestamps = []
+ 
+     # batch embedding
+-    batch_size = 512
++    batch_size = int(os.environ.get("TSRAG_EMBED_BATCH", 512))  # 512 OOMs a 16 GB V100
+     num_batchs = (len(raw_data) - lookback_length + 1 + batch_size - 1) // batch_size
+ 
+     for batch_idx in tqdm(range(num_batchs)):
+@@ -213,7 +213,7 @@ def do_retrieve(original_data_name, retrieval_database_dir, root_dir, metadata,
+             end_idx_list = [start_idx + context_length for start_idx in start_idx_list]
+             
+             # get batch of start_idx and end_idx
+-            search_batch_size = 512
++            search_batch_size = int(os.environ.get("TSRAG_EMBED_BATCH", 512))
+             batch_num = math.ceil(len(start_idx_list) / search_batch_size)
+             for batch_idx in tqdm(range(batch_num)):
+                 start_idx_batch = start_idx_list[batch_idx*search_batch_size:min((batch_idx+1)*search_batch_size, len(start_idx_list))]
+diff --git a/TS-RAG/utils/tools.py b/TS-RAG/utils/tools.py
+index de27cb7..807fabd 100644
+--- a/TS-RAG/utils/tools.py
++++ b/TS-RAG/utils/tools.py
+@@ -534,6 +534,13 @@ def get_borders(dataset_name, seq_len, total_length=None):
+     elif 'ETTm' in dataset_name:
+         border1s = [0, 12 * 30 * 24 * 4 - seq_len, 12 * 30 * 24 * 4 + 4 * 30 * 24 * 4 - seq_len]
+         border2s = [12 * 30 * 24 * 4, 12 * 30 * 24 * 4 + 4 * 30 * 24 * 4, 12 * 30 * 24 * 4 + 8 * 30 * 24 * 4]
++    elif dataset_name == 'stocks':
++        # chronological project splits (train <= 2024-12-31, val = 2025, test = 2026), see prepare_stocks.py
++        import json
++        with open('../datasets/stocks/borders.json') as f:
++            b = json.load(f)
++        border1s = [0, b['n_train'] - seq_len, b['n_trainval'] - seq_len]
++        border2s = [b['n_train'], b['n_trainval'], b['n_total']]
+     elif dataset_name in ['electricity', 'exchange_rate', 'weather', 'traffic']:
+         if total_length is None:
+             raise ValueError("need to provide total_length for {}".format(dataset_name))

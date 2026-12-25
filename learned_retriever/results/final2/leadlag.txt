@@ -1,0 +1,241 @@
+SPY: 65,268 history, 13,986 queries, leader = QQQ, beta = 0.66
+QQQ: 65,268 history, 13,986 queries, leader = SPY, beta = 1.40
+AAPL: 65,268 history, 13,986 queries, leader = SPY, beta = 0.70
+JPM: 65,268 history, 13,986 queries, leader = SPY, beta = 0.73
+XOM: 65,268 history, 13,986 queries, leader = SPY, beta = 0.27
+WMT: 65,268 history, 13,986 queries, leader = SPY, beta = 0.19
+NVDA: 65,268 history, 13,986 queries, leader = SPY, beta = 2.26
+
+##### SPY  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.05)
+  method                                          dir IC                    hit rate
+  Random                       +0.008 [-0.010, +0.026]     +0.506 [+0.497, +0.514]  
+  Own-only kNN                 +0.009 [-0.012, +0.031]     +0.502 [+0.493, +0.510]  
+  Lead-lag kNN                 +0.004 [-0.010, +0.020]     +0.502 [+0.494, +0.511]  
+  Ridge (lead features)        +0.028 [+0.011, +0.045] *   +0.520 [+0.512, +0.528] *
+  Rule: sign(leader 5s)        -0.002 [-0.018, +0.016]     +0.496 [+0.488, +0.504]  
+  Rule: sign(catch-up gap)     -0.035 [-0.051, -0.019] *   +0.483 [+0.475, +0.492] *
+=== next 10 s (zero-move share 0.02)
+  method                                          dir IC                    hit rate
+  Random                       +0.005 [-0.012, +0.023]     +0.505 [+0.497, +0.513]  
+  Own-only kNN                 +0.011 [-0.007, +0.028]     +0.508 [+0.499, +0.516]  
+  Lead-lag kNN                 -0.005 [-0.021, +0.013]     +0.500 [+0.492, +0.508]  
+  Ridge (lead features)        +0.002 [-0.019, +0.020]     +0.509 [+0.501, +0.518] *
+  Rule: sign(leader 5s)        -0.006 [-0.024, +0.012]     +0.497 [+0.489, +0.506]  
+  Rule: sign(catch-up gap)     +0.001 [-0.015, +0.018]     +0.500 [+0.492, +0.508]  
+=== next 60 s (zero-move share 0.01)
+  method                                          dir IC                    hit rate
+  Random                       -0.010 [-0.027, +0.007]     +0.500 [+0.491, +0.509]  
+  Own-only kNN                 -0.012 [-0.034, +0.008]     +0.499 [+0.491, +0.507]  
+  Lead-lag kNN                 +0.002 [-0.014, +0.019]     +0.500 [+0.493, +0.508]  
+  Ridge (lead features)        -0.015 [-0.037, +0.008]     +0.531 [+0.513, +0.548] *
+  Rule: sign(leader 5s)        -0.018 [-0.034, -0.001] *   +0.493 [+0.486, +0.502]  
+  Rule: sign(catch-up gap)     +0.039 [+0.011, +0.068] *   +0.513 [+0.502, +0.524] *
+
+##### QQQ  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.04)
+  method                                          dir IC                    hit rate
+  Random                       +0.004 [-0.011, +0.021]     +0.500 [+0.493, +0.507]  
+  Own-only kNN                 +0.020 [+0.002, +0.038] *   +0.507 [+0.498, +0.515]  
+  Lead-lag kNN                 +0.014 [-0.002, +0.032]     +0.507 [+0.499, +0.515]  
+  Ridge (lead features)        +0.032 [+0.016, +0.049] *   +0.514 [+0.505, +0.522] *
+  Rule: sign(leader 5s)        +0.002 [-0.014, +0.016]     +0.498 [+0.490, +0.506]  
+  Rule: sign(catch-up gap)     +0.040 [+0.024, +0.056] *   +0.519 [+0.513, +0.526] *
+=== next 10 s (zero-move share 0.02)
+  method                                          dir IC                    hit rate
+  Random                       +0.004 [-0.014, +0.022]     +0.504 [+0.495, +0.512]  
+  Own-only kNN                 +0.003 [-0.013, +0.019]     +0.504 [+0.496, +0.512]  
+  Lead-lag kNN                 -0.013 [-0.031, +0.007]     +0.500 [+0.491, +0.509]  
+  Ridge (lead features)        +0.011 [-0.008, +0.029]     +0.509 [+0.500, +0.519]  
+  Rule: sign(leader 5s)        -0.001 [-0.019, +0.016]     +0.494 [+0.485, +0.502]  
+  Rule: sign(catch-up gap)     +0.006 [-0.010, +0.023]     +0.506 [+0.499, +0.513]  
+=== next 60 s (zero-move share 0.01)
+  method                                          dir IC                    hit rate
+  Random                       +0.010 [-0.007, +0.027]     +0.512 [+0.505, +0.519] *
+  Own-only kNN                 -0.004 [-0.022, +0.013]     +0.500 [+0.492, +0.507]  
+  Lead-lag kNN                 -0.008 [-0.025, +0.009]     +0.495 [+0.488, +0.503]  
+  Ridge (lead features)        -0.008 [-0.029, +0.011]     +0.523 [+0.507, +0.541] *
+  Rule: sign(leader 5s)        -0.020 [-0.038, -0.003] *   +0.489 [+0.480, +0.498] *
+  Rule: sign(catch-up gap)     -0.022 [-0.053, +0.009]     +0.491 [+0.481, +0.502]  
+
+##### AAPL  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.13)
+  method                                          dir IC                    hit rate
+  Random                       +0.004 [-0.012, +0.019]     +0.504 [+0.496, +0.513]  
+  Own-only kNN                 +0.019 [+0.001, +0.036] *   +0.505 [+0.498, +0.512]  
+  Lead-lag kNN                 +0.043 [+0.030, +0.057] *   +0.515 [+0.507, +0.523] *
+  Ridge (lead features)        +0.081 [+0.063, +0.100] *   +0.536 [+0.527, +0.546] *
+  Rule: sign(leader 5s)        +0.045 [+0.028, +0.060] *   +0.520 [+0.513, +0.528] *
+  Rule: sign(catch-up gap)     -0.005 [-0.024, +0.014]     +0.498 [+0.488, +0.508]  
+=== next 10 s (zero-move share 0.04)
+  method                                          dir IC                    hit rate
+  Random                       -0.000 [-0.015, +0.015]     +0.501 [+0.492, +0.509]  
+  Own-only kNN                 -0.001 [-0.022, +0.019]     +0.499 [+0.490, +0.510]  
+  Lead-lag kNN                 +0.000 [-0.017, +0.017]     +0.502 [+0.494, +0.511]  
+  Ridge (lead features)        +0.018 [+0.002, +0.035] *   +0.509 [+0.501, +0.516] *
+  Rule: sign(leader 5s)        +0.012 [-0.005, +0.028]     +0.496 [+0.489, +0.504]  
+  Rule: sign(catch-up gap)     +0.004 [-0.015, +0.023]     +0.505 [+0.496, +0.513]  
+=== next 60 s (zero-move share 0.01)
+  method                                          dir IC                    hit rate
+  Random                       +0.001 [-0.016, +0.018]     +0.502 [+0.493, +0.511]  
+  Own-only kNN                 -0.005 [-0.026, +0.014]     +0.501 [+0.492, +0.509]  
+  Lead-lag kNN                 +0.009 [-0.008, +0.027]     +0.502 [+0.493, +0.511]  
+  Ridge (lead features)        +0.003 [-0.024, +0.029]     +0.502 [+0.492, +0.512]  
+  Rule: sign(leader 5s)        -0.001 [-0.017, +0.017]     +0.496 [+0.488, +0.504]  
+  Rule: sign(catch-up gap)     -0.020 [-0.042, +0.005]     +0.487 [+0.476, +0.497] *
+
+##### JPM  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.41)
+  method                                          dir IC                    hit rate
+  Random                       -0.005 [-0.024, +0.014]     +0.493 [+0.480, +0.506]  
+  Own-only kNN                 +0.003 [-0.014, +0.020]     +0.496 [+0.485, +0.506]  
+  Lead-lag kNN                 +0.093 [+0.076, +0.111] *   +0.540 [+0.530, +0.551] *
+  Ridge (lead features)        +0.181 [+0.161, +0.201] *   +0.590 [+0.578, +0.602] *
+  Rule: sign(leader 5s)        +0.149 [+0.130, +0.168] *   +0.579 [+0.566, +0.593] *
+  Rule: sign(catch-up gap)     +0.015 [-0.005, +0.035]     +0.505 [+0.493, +0.518]  
+=== next 10 s (zero-move share 0.07)
+  method                                          dir IC                    hit rate
+  Random                       -0.009 [-0.024, +0.006]     +0.496 [+0.488, +0.505]  
+  Own-only kNN                 +0.002 [-0.016, +0.019]     +0.499 [+0.490, +0.508]  
+  Lead-lag kNN                 +0.050 [+0.033, +0.068] *   +0.516 [+0.508, +0.525] *
+  Ridge (lead features)        +0.118 [+0.101, +0.138] *   +0.543 [+0.534, +0.552] *
+  Rule: sign(leader 5s)        +0.086 [+0.065, +0.109] *   +0.532 [+0.521, +0.544] *
+  Rule: sign(catch-up gap)     +0.028 [+0.005, +0.052] *   +0.508 [+0.496, +0.519]  
+=== next 60 s (zero-move share 0.01)
+  method                                          dir IC                    hit rate
+  Random                       +0.002 [-0.014, +0.018]     +0.502 [+0.493, +0.512]  
+  Own-only kNN                 -0.002 [-0.021, +0.015]     +0.500 [+0.492, +0.509]  
+  Lead-lag kNN                 -0.004 [-0.021, +0.014]     +0.498 [+0.491, +0.506]  
+  Ridge (lead features)        +0.033 [+0.011, +0.057] *   +0.515 [+0.505, +0.525] *
+  Rule: sign(leader 5s)        +0.020 [-0.000, +0.039]     +0.510 [+0.501, +0.519] *
+  Rule: sign(catch-up gap)     +0.023 [-0.010, +0.058]     +0.514 [+0.503, +0.527] *
+
+##### XOM  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.31)
+  method                                          dir IC                    hit rate
+  Random                       +0.024 [+0.008, +0.038] *   +0.512 [+0.502, +0.522] *
+  Own-only kNN                 +0.003 [-0.014, +0.021]     +0.504 [+0.495, +0.513]  
+  Lead-lag kNN                 +0.001 [-0.018, +0.020]     +0.502 [+0.490, +0.514]  
+  Ridge (lead features)        +0.042 [+0.024, +0.061] *   +0.516 [+0.505, +0.527] *
+  Rule: sign(leader 5s)        +0.005 [-0.016, +0.026]     +0.501 [+0.490, +0.512]  
+  Rule: sign(catch-up gap)     +0.008 [-0.009, +0.023]     +0.498 [+0.488, +0.508]  
+=== next 10 s (zero-move share 0.09)
+  method                                          dir IC                    hit rate
+  Random                       -0.008 [-0.027, +0.010]     +0.495 [+0.487, +0.503]  
+  Own-only kNN                 +0.004 [-0.010, +0.019]     +0.499 [+0.491, +0.507]  
+  Lead-lag kNN                 -0.001 [-0.018, +0.016]     +0.503 [+0.494, +0.511]  
+  Ridge (lead features)        +0.022 [+0.004, +0.042] *   +0.510 [+0.501, +0.519] *
+  Rule: sign(leader 5s)        +0.002 [-0.015, +0.019]     +0.501 [+0.492, +0.510]  
+  Rule: sign(catch-up gap)     +0.016 [-0.002, +0.032]     +0.508 [+0.499, +0.516]  
+=== next 60 s (zero-move share 0.03)
+  method                                          dir IC                    hit rate
+  Random                       +0.004 [-0.011, +0.021]     +0.508 [+0.499, +0.518]  
+  Own-only kNN                 -0.002 [-0.019, +0.015]     +0.499 [+0.491, +0.507]  
+  Lead-lag kNN                 -0.018 [-0.035, +0.001]     +0.488 [+0.480, +0.497] *
+  Ridge (lead features)        -0.040 [-0.064, -0.018] *   +0.509 [+0.494, +0.525]  
+  Rule: sign(leader 5s)        -0.004 [-0.022, +0.013]     +0.501 [+0.492, +0.508]  
+  Rule: sign(catch-up gap)     +0.036 [+0.011, +0.062] *   +0.512 [+0.501, +0.523] *
+
+##### WMT  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.44)
+  method                                          dir IC                    hit rate
+  Random                       -0.006 [-0.023, +0.012]     +0.496 [+0.483, +0.508]  
+  Own-only kNN                 +0.007 [-0.011, +0.025]     +0.503 [+0.493, +0.514]  
+  Lead-lag kNN                 +0.005 [-0.009, +0.019]     +0.501 [+0.491, +0.512]  
+  Ridge (lead features)        +0.062 [+0.040, +0.085] *   +0.529 [+0.516, +0.542] *
+  Rule: sign(leader 5s)        +0.044 [+0.026, +0.062] *   +0.525 [+0.513, +0.537] *
+  Rule: sign(catch-up gap)     +0.014 [-0.005, +0.034]     +0.511 [+0.500, +0.522]  
+=== next 10 s (zero-move share 0.13)
+  method                                          dir IC                    hit rate
+  Random                       -0.004 [-0.025, +0.015]     +0.500 [+0.490, +0.509]  
+  Own-only kNN                 +0.016 [-0.001, +0.032]     +0.511 [+0.502, +0.520] *
+  Lead-lag kNN                 +0.002 [-0.018, +0.022]     +0.500 [+0.490, +0.511]  
+  Ridge (lead features)        +0.043 [+0.025, +0.065] *   +0.521 [+0.511, +0.531] *
+  Rule: sign(leader 5s)        +0.027 [+0.010, +0.044] *   +0.515 [+0.506, +0.525] *
+  Rule: sign(catch-up gap)     +0.007 [-0.011, +0.026]     +0.504 [+0.496, +0.513]  
+=== next 60 s (zero-move share 0.04)
+  method                                          dir IC                    hit rate
+  Random                       -0.003 [-0.022, +0.014]     +0.498 [+0.489, +0.507]  
+  Own-only kNN                 -0.005 [-0.023, +0.013]     +0.496 [+0.486, +0.506]  
+  Lead-lag kNN                 +0.003 [-0.014, +0.020]     +0.501 [+0.494, +0.507]  
+  Ridge (lead features)        +0.006 [-0.022, +0.035]     +0.503 [+0.491, +0.514]  
+  Rule: sign(leader 5s)        +0.011 [-0.008, +0.032]     +0.504 [+0.495, +0.512]  
+  Rule: sign(catch-up gap)     -0.010 [-0.036, +0.019]     +0.500 [+0.488, +0.511]  
+
+##### NVDA  (13,986 queries, 78 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.13)
+  method                                          dir IC                    hit rate
+  Random                       -0.013 [-0.029, +0.004]     +0.492 [+0.482, +0.502]  
+  Own-only kNN                 -0.015 [-0.030, -0.002] *   +0.497 [+0.489, +0.505]  
+  Lead-lag kNN                 +0.016 [-0.002, +0.034]     +0.500 [+0.490, +0.509]  
+  Ridge (lead features)        +0.005 [-0.010, +0.022]     +0.502 [+0.493, +0.511]  
+  Rule: sign(leader 5s)        +0.009 [-0.007, +0.025]     +0.501 [+0.493, +0.510]  
+  Rule: sign(catch-up gap)     +0.021 [+0.002, +0.039] *   +0.506 [+0.498, +0.515]  
+=== next 10 s (zero-move share 0.05)
+  method                                          dir IC                    hit rate
+  Random                       -0.012 [-0.028, +0.005]     +0.497 [+0.490, +0.506]  
+  Own-only kNN                 +0.001 [-0.014, +0.015]     +0.499 [+0.491, +0.506]  
+  Lead-lag kNN                 -0.000 [-0.017, +0.017]     +0.502 [+0.495, +0.509]  
+  Ridge (lead features)        -0.010 [-0.032, +0.013]     +0.494 [+0.484, +0.503]  
+  Rule: sign(leader 5s)        -0.005 [-0.020, +0.011]     +0.489 [+0.480, +0.497] *
+  Rule: sign(catch-up gap)     +0.012 [-0.004, +0.032]     +0.511 [+0.501, +0.520] *
+=== next 60 s (zero-move share 0.02)
+  method                                          dir IC                    hit rate
+  Random                       +0.007 [-0.008, +0.021]     +0.511 [+0.503, +0.519] *
+  Own-only kNN                 -0.003 [-0.017, +0.014]     +0.502 [+0.495, +0.510]  
+  Lead-lag kNN                 -0.010 [-0.025, +0.006]     +0.496 [+0.488, +0.504]  
+  Ridge (lead features)        -0.015 [-0.037, +0.010]     +0.505 [+0.490, +0.519]  
+  Rule: sign(leader 5s)        -0.001 [-0.016, +0.013]     +0.496 [+0.489, +0.504]  
+  Rule: sign(catch-up gap)     +0.001 [-0.031, +0.031]     +0.502 [+0.492, +0.512]  
+
+##### POOLED single stocks AAPL, JPM, XOM, WMT, NVDA  (69,930 queries, 390 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.28)
+  method                                          dir IC                    hit rate
+  Random                       +0.000 [-0.007, +0.008]     +0.499 [+0.495, +0.504]  
+  Own-only kNN                 +0.003 [-0.004, +0.011]     +0.501 [+0.497, +0.505]  
+  Lead-lag kNN                 +0.031 [+0.023, +0.039] *   +0.511 [+0.506, +0.516] *
+  Ridge (lead features)        +0.073 [+0.064, +0.084] *   +0.532 [+0.526, +0.537] *
+  Rule: sign(leader 5s)        +0.050 [+0.040, +0.059] *   +0.522 [+0.518, +0.528] *
+  Rule: sign(catch-up gap)     +0.011 [+0.002, +0.019] *   +0.503 [+0.499, +0.508]  
+=== next 10 s (zero-move share 0.07)
+  method                                          dir IC                    hit rate
+  Random                       -0.007 [-0.015, +0.000]     +0.498 [+0.493, +0.501]  
+  Own-only kNN                 +0.004 [-0.004, +0.012]     +0.501 [+0.497, +0.505]  
+  Lead-lag kNN                 +0.010 [+0.002, +0.018] *   +0.505 [+0.501, +0.508] *
+  Ridge (lead features)        +0.038 [+0.030, +0.048] *   +0.515 [+0.511, +0.520] *
+  Rule: sign(leader 5s)        +0.025 [+0.016, +0.034] *   +0.506 [+0.502, +0.510] *
+  Rule: sign(catch-up gap)     +0.013 [+0.004, +0.022] *   +0.507 [+0.503, +0.511] *
+=== next 60 s (zero-move share 0.02)
+  method                                          dir IC                    hit rate
+  Random                       +0.002 [-0.006, +0.009]     +0.504 [+0.500, +0.509] *
+  Own-only kNN                 -0.003 [-0.011, +0.005]     +0.500 [+0.496, +0.504]  
+  Lead-lag kNN                 -0.004 [-0.012, +0.003]     +0.497 [+0.493, +0.500]  
+  Ridge (lead features)        -0.001 [-0.013, +0.011]     +0.507 [+0.501, +0.512] *
+  Rule: sign(leader 5s)        +0.005 [-0.003, +0.013]     +0.501 [+0.498, +0.505]  
+  Rule: sign(catch-up gap)     +0.006 [-0.007, +0.018]     +0.503 [+0.498, +0.508]  
+
+##### POOLED all SPY, QQQ, AAPL, JPM, XOM, WMT, NVDA  (97,902 queries, 546 blocks)   * = CI excludes chance
+=== next 2 s (zero-move share 0.22)
+  method                                          dir IC                    hit rate
+  Random                       +0.002 [-0.005, +0.009]     +0.501 [+0.497, +0.504]  
+  Own-only kNN                 +0.006 [-0.000, +0.013]     +0.502 [+0.499, +0.506]  
+  Lead-lag kNN                 +0.025 [+0.018, +0.032] *   +0.509 [+0.505, +0.512] *
+  Ridge (lead features)        +0.062 [+0.053, +0.070] *   +0.527 [+0.523, +0.531] *
+  Rule: sign(leader 5s)        +0.035 [+0.027, +0.043] *   +0.514 [+0.510, +0.518] *
+  Rule: sign(catch-up gap)     +0.008 [+0.001, +0.015] *   +0.503 [+0.499, +0.506]  
+=== next 10 s (zero-move share 0.06)
+  method                                          dir IC                    hit rate
+  Random                       -0.004 [-0.010, +0.003]     +0.500 [+0.496, +0.503]  
+  Own-only kNN                 +0.005 [-0.002, +0.011]     +0.503 [+0.499, +0.506]  
+  Lead-lag kNN                 +0.005 [-0.002, +0.011]     +0.503 [+0.500, +0.506] *
+  Ridge (lead features)        +0.030 [+0.022, +0.038] *   +0.513 [+0.510, +0.517] *
+  Rule: sign(leader 5s)        +0.017 [+0.009, +0.024] *   +0.503 [+0.500, +0.507]  
+  Rule: sign(catch-up gap)     +0.010 [+0.003, +0.017] *   +0.506 [+0.502, +0.509] *
+=== next 60 s (zero-move share 0.02)
+  method                                          dir IC                    hit rate
+  Random                       +0.001 [-0.005, +0.008]     +0.505 [+0.502, +0.508] *
+  Own-only kNN                 -0.005 [-0.011, +0.002]     +0.499 [+0.496, +0.503]  
+  Lead-lag kNN                 -0.004 [-0.010, +0.002]     +0.497 [+0.494, +0.500]  
+  Ridge (lead features)        -0.002 [-0.012, +0.008]     +0.513 [+0.507, +0.518] *
+  Rule: sign(leader 5s)        -0.002 [-0.009, +0.005]     +0.498 [+0.495, +0.502]  
+  Rule: sign(catch-up gap)     +0.007 [-0.004, +0.018]     +0.503 [+0.498, +0.507]  

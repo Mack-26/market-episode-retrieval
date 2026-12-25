@@ -1,0 +1,92 @@
+# Main pipeline configuration for the SI 650 intraday episode-retrieval project.
+# All relative paths are resolved against the repository root.
+
+paths:
+  raw_dir: data/raw/hfdatalibrary/clean_1min       # immutable raw downloads (never modified)
+  verification_dir: data/raw/_verification         # one-off consistency-check downloads
+  processed_dir: data/processed
+  metadata_dir: data/metadata
+  reports_dir: reports
+
+source:
+  name: hfdatalibrary                               # HF Data Library (hfdatalibrary.com), CC BY 4.0
+  citation_doi: 10.5281/zenodo.19501604
+  api_base: https://api.hfdatalibrary.com/v1
+  version: clean                                    # provider "clean" 1-minute bars
+  timeframe: 1min
+  api_key_env: HFDATALIBRARY_API_KEY                # env var takes precedence over the file
+  api_key_file: ~/.config/hfdatalibrary/api_key     # chmod 600, kept outside the repository
+  min_request_interval_sec: 0.75                    # stays under the documented 100 downloads/min
+  max_retries: 5
+  backoff_base_sec: 2.0
+  timeout_sec: 120
+
+# Initial universe (subject to actual availability on the source).
+tickers: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AMD, AVGO, NFLX,
+          JPM, BAC, XOM, WMT, COST, ORCL, INTC, QQQ, SPY, IWM]
+
+# Files obtained before this pipeline existed. They are registered, not re-downloaded.
+existing_files:
+  AAPL:
+    path: data/raw/hfdatalibrary/clean_1min/AAPL_clean_1min.csv
+    origin: "Browser export hfdatalibrary_clean_1min_1tickers_2026-10-09.zip (AAPL_clean_1min.csv), clean version, 1min"
+    obtained_date: "2026-10-09"
+
+# Common analysis window. The end date is the last session in the existing AAPL export,
+# so every ticker is cut to the same calendar range.
+date_range:
+  start: "2022-03-07"
+  end: "2026-10-07"
+
+session:
+  calendar: XNYS                 # exchange_calendars NYSE calendar (holidays + early closes)
+  timezone: America/New_York     # source timestamps are naive Eastern Time, bar-start labels
+
+bars:
+  interval_minutes: 5
+  # A 5-minute bin is kept for the main experiment if at least this many of its
+  # 1-minute bars were observed. Bins with zero observed minutes are missing; they are
+  # never synthesised. See README "Incomplete 5-minute bins".
+  min_minutes_per_bin: 1
+
+validation:
+  zero_volume_policy: keep       # keep | drop  (minutes with Volume == 0)
+  outlier_abs_log_return: 0.03   # flag-only: |1-min log return| above this
+  outlier_robust_z: 12.0         # flag-only: robust z-score of 1-min log return
+  outlier_volume_robust_z: 12.0  # flag-only: robust z-score of log1p(volume)
+
+features:
+  rolling_vol_window: 6          # bars; trailing RMS of window-local returns
+  channels: [ret, log_range, log_volume, rvol, clv]
+  feature_sets:
+    returns_only: [ret]
+    returns_volume: [ret, log_volume]
+    all: [ret, log_range, log_volume, rvol, clv]
+  volume_scaling: per_ticker     # per_ticker | global  (z-score fit on train only)
+
+episodes:
+  primary_query_bars: 12         # 60 minutes
+  horizon_bars: 12               # 60 minutes, fixed across ablations
+  ablation_query_bars: [6, 12, 24]   # 30, 60, 120 minutes
+  stride_bars: 1
+
+splits:
+  # Chronological, by session date (inclusive bounds).
+  train: {start: "2022-03-07", end: "2024-12-31"}
+  val:   {start: "2025-01-01", end: "2025-12-31"}
+  test:  {start: "2026-01-01", end: "2026-10-07"}
+  # Episodes in the first N sessions of val and test are purged (split = "embargo").
+  embargo_sessions: 1
+
+labels:
+  query_bars: 12
+  seed: 650
+  queries_per_split: 1000
+  candidates_per_query: 500
+  # Candidate availability: candidate.future_end <= query.obs_end (its outcome is known at query time).
+  # train queries draw only train candidates; val/test queries draw from all earlier-available,
+  # non-later-split episodes (expanding history).
+  exclude_same_ticker_session: true
+  distance: rmse                 # RMSE between 12-step future cumulative log-return trajectories
+  grade_quantiles: [0.05, 0.15, 0.35]  # train-only distance quantiles -> grades 3/2/1, else 0
+  temperature: train_median      # exp(-d / T); T = median train-train distance, or a float

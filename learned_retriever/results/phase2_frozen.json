@@ -1,0 +1,431 @@
+{
+ "written": "2026-11-22 19:51:35",
+ "draft": false,
+ "purpose": "phase-2 finalists, fixed by E11-A tuning only, before es_pool_val2 is opened (E31) and before the one phase-2 test run",
+ "primary_bar": "P0",
+ "runs_dirs": [
+  "round3",
+  "round4",
+  "round5"
+ ],
+ "volfc_dir": "round5/volfc",
+ "extra_vol": "round7/e29/volfc_ol.parquet",
+ "clim": {
+  "size": 1000,
+  "rng": 650
+ },
+ "bootstrap": {
+  "type": "paired, clustered by session date",
+  "n_boot": 10000,
+  "rng": 9650
+ },
+ "holm_alpha": 0.05,
+ "finalists": {
+  "P0": {
+   "kind": "param",
+   "label": "bar: mix0.2 x predvol (flat)",
+   "config": "mix0.2 x predvol (flat)",
+   "dist": "mix0.2",
+   "model": "predvol",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.05,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0496172821026027,
+    "es Q4": 0.0574325747767308
+   }
+  },
+  "P1": {
+   "kind": "param",
+   "label": "gauss x predvol (flat)",
+   "config": "gauss x predvol (flat)",
+   "dist": "gauss",
+   "model": "predvol",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.0,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0493132925889224,
+    "es Q4": 0.0572642177878934
+   }
+  },
+  "P2": {
+   "kind": "param",
+   "label": "gauss x har (flat)",
+   "config": "gauss x har (flat)",
+   "dist": "gauss",
+   "model": "har",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.05,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0486498511392614,
+    "es Q4": 0.0579969964908791
+   }
+  },
+  "P3_N200": {
+   "kind": "retr",
+   "label": "FHS x predvol b1 N200",
+   "config": "FHS|N200|b1",
+   "x": "FHS",
+   "N": 200,
+   "beta": 1.0,
+   "s": 0.95,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.04583751174943,
+    "es Q4": 0.0538520951744964
+   }
+  },
+  "P3_N500": {
+   "kind": "retr",
+   "label": "FHS x predvol b1 N500",
+   "config": "FHS|N500|b1",
+   "x": "FHS",
+   "N": 500,
+   "beta": 1.0,
+   "s": 0.95,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0481046816734855,
+    "es Q4": 0.055928038087092
+   }
+  },
+  "P4": {
+   "kind": "hybrid",
+   "label": "E27 hybrid: pick T2 lambda 0.5",
+   "config": "r4_symctx_orglv [original]|T2|l0.5",
+   "x": "r4_symctx_orglv [original]",
+   "T": 2.0,
+   "lambda": 0.5,
+   "s": 0.95,
+   "E11_B": {
+    "es all": 0.0491375231846502,
+    "es Q4": 0.0580317207194064
+   },
+   "gauss": {
+    "dist": "mix0.2",
+    "model": "predvol",
+    "shape": "flat",
+    "s": 1.05,
+    "M": 500,
+    "rng": 770
+   }
+  },
+  "P5": {
+   "kind": "retr",
+   "label": "pick b1 N200",
+   "config": "r4_symctx_orglv [original]|N200|b1",
+   "x": "r4_symctx_orglv [original]",
+   "N": 200,
+   "beta": 1.0,
+   "s": 0.95,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0437485031950733,
+    "es Q4": 0.0525519109324897
+   }
+  },
+  "P6": {
+   "kind": "retr",
+   "label": "r5_lv_vf b1 N200",
+   "config": "r5_lv_vf [original]|N200|b1",
+   "x": "r5_lv_vf [original]",
+   "N": 200,
+   "beta": 1.0,
+   "s": 0.95,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0444249795082958,
+    "es Q4": 0.0531057612583641
+   }
+  },
+  "P7": {
+   "kind": "retr",
+   "label": "phase-1 product: pick raw N50 law (+ herded 10)",
+   "config": "r4_symctx_orglv [original]|N50|b0",
+   "x": "r4_symctx_orglv [original]",
+   "N": 50,
+   "beta": 0.0,
+   "s": 1.1,
+   "s_h10": 1.15,
+   "E11_B": {
+    "es all": 0.0299343556647918,
+    "es Q4": 0.0401598203667461
+   }
+  },
+  "P8": {
+   "kind": "e22",
+   "label": "frozen E22: r3_symctx_slow [scalefree] N200 b0.5 l0.5 k1.3",
+   "x": "r3_symctx_slow [scalefree]",
+   "c_g": 1.0,
+   "kappa": 1.3,
+   "s_law": 1.0,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0420521281210095,
+    "es Q4": 0.0535613783788274
+   }
+  },
+  "P9 gauss x predvol_ol": {
+   "kind": "param",
+   "label": "E29 gauss x predvol_ol (flat)",
+   "config": "gauss x predvol_ol (flat)",
+   "dist": "gauss",
+   "model": "predvol_ol",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 0.9,
+   "s_h10": 0.95,
+   "E11_B": {
+    "es all": 0.0491861477291443,
+    "es Q4": 0.0570715181310628
+   }
+  },
+  "P9 gauss x har": {
+   "kind": "param",
+   "label": "E29 gauss x har (flat)",
+   "config": "gauss x har (flat)",
+   "dist": "gauss",
+   "model": "har",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.05,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0486498511392614,
+    "es Q4": 0.0579969964908791
+   }
+  },
+  "P9 gauss x ewma": {
+   "kind": "param",
+   "label": "E29 gauss x ewma (flat)",
+   "config": "gauss x ewma (flat)",
+   "dist": "gauss",
+   "model": "ewma",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.0,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0445797240703921,
+    "es Q4": 0.0516206540446908
+   }
+  },
+  "P9 gauss x rv_open": {
+   "kind": "param",
+   "label": "E29 gauss x rv_open (flat)",
+   "config": "gauss x rv_open (flat)",
+   "dist": "gauss",
+   "model": "rv_open",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.0,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0393174951385651,
+    "es Q4": 0.0468160466663384
+   }
+  },
+  "P9 gauss x rv_hour": {
+   "kind": "param",
+   "label": "E29 gauss x rv_hour (flat)",
+   "config": "gauss x rv_hour (flat)",
+   "dist": "gauss",
+   "model": "rv_hour",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 0.95,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0369737304420901,
+    "es Q4": 0.0443836479959517
+   }
+  },
+  "P9 gauss x tod": {
+   "kind": "param",
+   "label": "E29 gauss x tod (flat)",
+   "config": "gauss x tod (flat)",
+   "dist": "gauss",
+   "model": "tod",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.05,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0138763135814361,
+    "es Q4": 0.0091308492206896
+   }
+  },
+  "P9 mix0.2 x predvol_ol": {
+   "kind": "param",
+   "label": "E29 mix0.2 x predvol_ol (flat)",
+   "config": "mix0.2 x predvol_ol (flat)",
+   "dist": "mix0.2",
+   "model": "predvol_ol",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 0.95,
+   "s_h10": 0.95,
+   "E11_B": {
+    "es all": 0.0495639165739829,
+    "es Q4": 0.0572229161268482
+   }
+  },
+  "P9 mix0.2 x har": {
+   "kind": "param",
+   "label": "E29 mix0.2 x har (flat)",
+   "config": "mix0.2 x har (flat)",
+   "dist": "mix0.2",
+   "model": "har",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.1,
+   "s_h10": 1.1,
+   "E11_B": {
+    "es all": 0.0489438301400076,
+    "es Q4": 0.0585174024934607
+   }
+  },
+  "P9 mix0.2 x ewma": {
+   "kind": "param",
+   "label": "E29 mix0.2 x ewma (flat)",
+   "config": "mix0.2 x ewma (flat)",
+   "dist": "mix0.2",
+   "model": "ewma",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.05,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0448681224029628,
+    "es Q4": 0.0514544237490864
+   }
+  },
+  "P9 mix0.2 x rv_open": {
+   "kind": "param",
+   "label": "E29 mix0.2 x rv_open (flat)",
+   "config": "mix0.2 x rv_open (flat)",
+   "dist": "mix0.2",
+   "model": "rv_open",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.0,
+   "s_h10": 1.05,
+   "E11_B": {
+    "es all": 0.0399177609388912,
+    "es Q4": 0.0475149983420115
+   }
+  },
+  "P9 mix0.2 x rv_hour": {
+   "kind": "param",
+   "label": "E29 mix0.2 x rv_hour (flat)",
+   "config": "mix0.2 x rv_hour (flat)",
+   "dist": "mix0.2",
+   "model": "rv_hour",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.0,
+   "s_h10": 1.0,
+   "E11_B": {
+    "es all": 0.0375262559852491,
+    "es Q4": 0.0438867473880171
+   }
+  },
+  "P9 mix0.2 x tod": {
+   "kind": "param",
+   "label": "E29 mix0.2 x tod (flat)",
+   "config": "mix0.2 x tod (flat)",
+   "dist": "mix0.2",
+   "model": "tod",
+   "shape": "flat",
+   "M": 1000,
+   "rng": 760,
+   "s": 1.1,
+   "s_h10": 1.1,
+   "E11_B": {
+    "es all": 0.0147246948917568,
+    "es Q4": 0.0112681666297896
+   }
+  }
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "type": "noninf",
+   "a": "P4",
+   "b": "P0",
+   "subset": "all",
+   "margin": -0.002,
+   "text": "P4 - P0 plain ES skill, all queries, lower bound > -0.002"
+  },
+  {
+   "id": "T2",
+   "type": "noninf",
+   "a": "P4",
+   "b": "P0",
+   "subset": "Q4",
+   "margin": -0.003,
+   "text": "P4 - P0 plain ES skill, Q4, lower bound > -0.003"
+  },
+  {
+   "id": "T3",
+   "type": "sup",
+   "a": "P0",
+   "b": "P7",
+   "subset": "all",
+   "margin": 0.0,
+   "text": "P0 - P7 plain ES skill, all queries, lower bound > 0"
+  },
+  {
+   "id": "T4",
+   "type": "tost",
+   "a": "P5",
+   "b": "P3_N200",
+   "subset": "all",
+   "margin": 0.002,
+   "text": "P5 - P3 (N200) plain ES skill, all queries, TOST with margin 0.002"
+  }
+ ],
+ "monthly": [
+  "P0",
+  "P1",
+  "P9 gauss x predvol_ol",
+  "P9 mix0.2 x predvol_ol"
+ ],
+ "learned_rule": "learned rows = per-query mean of seeds 0/1/2; each seed must pass on its own at the same Holm level",
+ "claims": {
+  "T1+T2 pass": "a vol-rescaled retrieval law is as good as the best parametric law (within 0.002 / 0.003 skill), not better",
+  "T1 or T2 fail": "the vol-rescaled retrieval law is worse than the parametric law",
+  "T3 pass": "the vol-scaled parametric bar beats the phase-1 retrieval product (pick raw N50 law)",
+  "T4 pass": "retrieved futures are equivalent to random train futures once rescaled (within 0.002 skill)",
+  "T4 fail": "equivalence to rescaled random train futures is not shown",
+  "general": "no detectable information beyond a vol-scaled random-future law; differences are below about 0.0015 skill (the CI half-width)"
+ },
+ "p0b_rule": {
+  "rule": "mix0.2 x predvol_ol (flat) beats the bar on E11-B plain ES all with a clustered CI > 0",
+  "diff": -5.33655286196481e-05,
+  "cl_lo": -0.0002832776769176815,
+  "cl_hi": 0.00015350614070861702,
+  "triggered": false,
+  "bar_rerun_max_diff": 0.0
+ },
+ "no_retuning": "nothing in this file changes after es_pool_val2 (or test) is seen"
+}
